@@ -1,0 +1,19 @@
+name: Rolling Release preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    uses: lhajoosten/rolling-release/.github/workflows/release-propose.yaml@3424699763853243c2f6ebed667087692a603629 # v0.10.2
+    with:
+      bot: rolling-release-log[bot]
+      image-enabled: "false"
+      app-id: "unused-for-preview"
+    secrets:
+      app-private-key: "unused-for-preview"

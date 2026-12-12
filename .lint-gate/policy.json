@@ -1,0 +1,20 @@
+{
+  "mode": "strict",
+  "allow_empty": true,
+  "include": ["**/*.rs", "**/*.ts", "**/*.tsx", "**/*.py"],
+  "exclude": ["**/node_modules/**", "**/target/**", "**/.venv/**", "**/dist/**"],
+  "limits": {"rust": 12, "typescript": 10, "tsx": 10, "python": 12},
+  "cognitive_limits": {"typescript": 12, "tsx": 12, "python": 12},
+  "callable_line_limits": {"rust": 50, "typescript": 50, "tsx": 50, "python": 50},
+  "duplication": {"minimum_tokens": 50},
+  "finally_exit": true,
+  "empty_handler": true,
+  "severities": {
+    "cyclomatic-complexity": "error",
+    "cognitive-complexity": "error",
+    "callable-lines": "error",
+    "source-duplication": "error",
+    "finally-exit": "error",
+    "empty-handler": "error"
+  }
+}
