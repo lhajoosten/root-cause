@@ -13,4 +13,4 @@ concurrency:
 
 jobs:
   title:
-    uses: lhajoosten/rolling-release/.github/workflows/pr-title.yml@3896c8514b298b560c242024c57b4318552fa4a4
+    uses: lhajoosten/rolling-release/.github/workflows/pr-title.yml@69a047b289a6f0ae42be24cfb97b1af6bd266b67
