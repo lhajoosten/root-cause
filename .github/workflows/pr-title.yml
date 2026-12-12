@@ -1,0 +1,16 @@
+name: PR title
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    uses: lhajoosten/rolling-release/.github/workflows/pr-title.yml@3896c8514b298b560c242024c57b4318552fa4a4
