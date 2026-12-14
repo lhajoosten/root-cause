@@ -10,7 +10,7 @@ permissions:
 jobs:
   preview:
     if: github.ref == 'refs/heads/main'
-    uses: lhajoosten/rolling-release/.github/workflows/release-propose.yaml@3424699763853243c2f6ebed667087692a603629 # v0.10.2
+    uses: lhajoosten/rolling-release/.github/workflows/release-propose.yaml@c596f6b0964957b0d01a9fd62cf9c3d1f802fba2 # v0.12.1
     with:
       bot: rolling-release-log[bot]
       image-enabled: "false"
