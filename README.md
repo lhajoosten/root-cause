@@ -4,7 +4,7 @@
 
 - **Upkeep inventory** runs every Monday and on manual dispatch. Download the `upkeep-inventory` artifact for declarations, supported lockfiles and reusable workflow pins. A partial report needs review. No dependency PRs are created.
 - **Source complexity** runs Lint Gate on PRs and main. Strict mode blocks violations in Rust, TypeScript, TSX and Python. The empty repository is allowed during bootstrap. Remove `allow_empty` when the first supported source lands.
-- **Rolling Release preview** runs manually from main. It reads merged PRs since the initial commit or most recent stable tag. It has no publishing credentials. Before enabling publication, protect main and the proposal branch and follow the [provider setup](https://github.com/lhajoosten/rolling-release/blob/8fd6dd3415abab17e325693770e640edfa1b2268/docs/consumer-setup.md).
+- **Rolling Release preview** runs manually from main. It reads merged PRs since the initial commit or most recent stable tag. It has no publishing credentials. Before enabling publication, protect main and the proposal branch and follow the [provider setup](https://github.com/lhajoosten/rolling-release/blob/98d74f7baf4977d3275f63a4dea05804e6fe2d80/docs/consumer-setup.md).
 
 Use `chore(ci)` for maintenance of these tools. Batch routine pin updates in a single PR. They wait for the next releasable change. Classify user-facing fixes and breaking changes by their actual impact.
 
