@@ -1,0 +1,8 @@
+version: 1
+updates:
+  defaults:
+    major: report
+    minor: propose
+    patch: propose
+    other: report
+    prereleases: false
