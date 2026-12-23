@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "hypothesis": {
+      "enum": [
+        "upstream_throttling",
+        "inconclusive"
+      ],
+      "title": "Hypothesis",
+      "type": "string"
+    },
+    "support": {
+      "items": {
+        "enum": [
+          "E1",
+          "E2"
+        ],
+        "type": "string"
+      },
+      "title": "Support",
+      "type": "array"
+    },
+    "next_check": {
+      "enum": [
+        "compare_request_traces",
+        "verify_telemetry"
+      ],
+      "title": "Next Check",
+      "type": "string"
+    }
+  },
+  "required": [
+    "hypothesis",
+    "support",
+    "next_check"
+  ],
+  "title": "Draft",
+  "type": "object"
+}

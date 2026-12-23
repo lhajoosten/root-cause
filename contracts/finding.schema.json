@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "Correlation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "$ref": "#/$defs/Evidence"
+            }
+          ],
+          "title": "Evidence",
+          "type": "array"
+        },
+        "relation": {
+          "enum": [
+            "coincident",
+            "unsupported",
+            "insufficient"
+          ],
+          "title": "Relation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "relation"
+      ],
+      "title": "Correlation",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "E1",
+            "E2"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "signal": {
+          "enum": [
+            "api_5xx",
+            "upstream_429"
+          ],
+          "title": "Signal",
+          "type": "string"
+        },
+        "source": {
+          "const": "prometheus",
+          "title": "Source",
+          "type": "string"
+        },
+        "query_id": {
+          "enum": [
+            "api_5xx.v1",
+            "upstream_429.v1"
+          ],
+          "title": "Query Id",
+          "type": "string"
+        },
+        "series": {
+          "$ref": "#/$defs/Series"
+        }
+      },
+      "required": [
+        "id",
+        "signal",
+        "source",
+        "query_id",
+        "series"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Incident": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "scope": {
+          "const": "lab-ai-test",
+          "title": "Scope",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "scope",
+        "start"
+      ],
+      "title": "Incident",
+      "type": "object"
+    },
+    "Series": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "present",
+            "absent",
+            "unavailable",
+            "stale",
+            "truncated"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "counts": {
+          "anyOf": [
+            {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Counts"
+        }
+      },
+      "required": [
+        "state",
+        "counts"
+      ],
+      "title": "Series",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "incident": {
+      "$ref": "#/$defs/Incident"
+    },
+    "window_end": {
+      "format": "date-time",
+      "title": "Window End",
+      "type": "string"
+    },
+    "correlation": {
+      "$ref": "#/$defs/Correlation"
+    },
+    "analysis": {
+      "enum": [
+        "accepted",
+        "skipped",
+        "rejected",
+        "unavailable"
+      ],
+      "title": "Analysis",
+      "type": "string"
+    },
+    "hypothesis": {
+      "enum": [
+        "upstream_throttling",
+        "inconclusive"
+      ],
+      "title": "Hypothesis",
+      "type": "string"
+    },
+    "support": {
+      "items": {
+        "enum": [
+          "E1",
+          "E2"
+        ],
+        "type": "string"
+      },
+      "title": "Support",
+      "type": "array"
+    },
+    "next_check": {
+      "enum": [
+        "compare_request_traces",
+        "verify_telemetry"
+      ],
+      "title": "Next Check",
+      "type": "string"
+    },
+    "certainty": {
+      "enum": [
+        "possible",
+        "unknown"
+      ],
+      "title": "Certainty",
+      "type": "string"
+    },
+    "run_status": {
+      "enum": [
+        "complete",
+        "partial"
+      ],
+      "title": "Run Status",
+      "type": "string"
+    },
+    "missing": {
+      "items": {
+        "enum": [
+          "api_5xx",
+          "upstream_429"
+        ],
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "mode": {
+      "const": "preview",
+      "title": "Mode",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "incident",
+    "window_end",
+    "correlation",
+    "analysis",
+    "hypothesis",
+    "support",
+    "next_check",
+    "certainty",
+    "run_status",
+    "missing",
+    "mode"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

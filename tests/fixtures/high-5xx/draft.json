@@ -1,0 +1,5 @@
+{
+  "hypothesis": "upstream_throttling",
+  "support": ["E1", "E2"],
+  "next_check": "compare_request_traces"
+}

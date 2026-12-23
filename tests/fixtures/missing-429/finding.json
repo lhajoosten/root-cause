@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "key": "45cf4ae29ddfbd033209b15eb2517007cad90e8af4695ebf785327ccc32a1d43",
+    "scope": "lab-ai-test",
+    "start": "2026-12-17T10:00:15Z"
+  },
+  "window_end": "2026-12-17T10:00:00Z",
+  "correlation": {
+    "evidence": [
+      {
+        "id": "E1",
+        "signal": "api_5xx",
+        "source": "prometheus",
+        "query_id": "api_5xx.v1",
+        "series": {
+          "state": "present",
+          "counts": [
+            0,
+            1,
+            1,
+            7,
+            9
+          ]
+        }
+      },
+      {
+        "id": "E2",
+        "signal": "upstream_429",
+        "source": "prometheus",
+        "query_id": "upstream_429.v1",
+        "series": {
+          "state": "unavailable",
+          "counts": null
+        }
+      }
+    ],
+    "relation": "insufficient"
+  },
+  "analysis": "skipped",
+  "hypothesis": "inconclusive",
+  "support": [],
+  "next_check": "verify_telemetry",
+  "certainty": "unknown",
+  "run_status": "partial",
+  "missing": [
+    "upstream_429"
+  ],
+  "mode": "preview"
+}
