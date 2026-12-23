@@ -21,3 +21,15 @@ jobs:
           persist-credentials: false
       - run: pipx install uv==0.13.15
       - run: uv run --locked task check
+      - name: Build the runtime and replay without network access
+        run: |
+          docker build --platform linux/amd64 -t root-cause:test .
+          for case in high-5xx missing-429; do
+            docker run --rm --network none --read-only --cap-drop ALL \
+              --tmpfs /reports:rw,uid=10001,gid=10001 \
+              --mount "type=bind,src=$PWD/tests/fixtures/$case,dst=/case,readonly" \
+              root-cause:test replay --case /case --out /reports > "$case.json"
+            expected=complete
+            if [[ "$case" == missing-429 ]]; then expected=partial; fi
+            jq -e --arg expected "$expected" '.status == $expected and (.reused | not)' "$case.json"
+          done

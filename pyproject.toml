@@ -8,6 +8,7 @@ version = "0.1.0"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "aiohttp>=3.13,<4",
+    "azure-identity>=1.25,<2",
     "pydantic>=2.12,<3",
 ]
 

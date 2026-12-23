@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from root_cause.application.investigate import Failure, Report, checked
+from root_cause.application.investigate import CorruptReport, Failure, Report, SourceIssue, checked
 from root_cause.domain.model import Correlation, Draft, Finding, Incident, Window
 
 from .payload import parse_object, read
@@ -12,6 +12,7 @@ from .payload import parse_object, read
 @dataclass(frozen=True)
 class Replay:
     case: Path
+    failures: tuple[SourceIssue, ...] = ()
 
     async def collect(self, incident: Incident) -> Window:
         raw = read(self.case / "series.json")
@@ -52,8 +53,11 @@ class LocalStore:
     async def get(self, incident: Incident, revision: str) -> Report | None:
         try:
             raw = read(self.path(incident, revision))
+            parse_object(raw)
         except FileNotFoundError:
             return None
+        except ValueError as exc:
+            raise CorruptReport from exc
         return checked(raw, incident, revision)
 
     async def create(self, report: Report) -> bool:
