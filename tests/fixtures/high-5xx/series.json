@@ -1,0 +1,6 @@
+{
+  "scope": "lab-ai-test",
+  "end": "2026-12-17T10:00:00Z",
+  "api_5xx": {"state":"present","counts":[0,1,1,7,9]},
+  "upstream_429": {"state":"present","counts":[0,0,0,12,16]}
+}

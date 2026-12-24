@@ -1,6 +1,5 @@
 {
   "mode": "strict",
-  "allow_empty": true,
   "include": ["**/*.rs", "**/*.ts", "**/*.tsx", "**/*.py"],
   "exclude": ["**/node_modules/**", "**/target/**", "**/.venv/**", "**/dist/**"],
   "limits": {"rust": 12, "typescript": 10, "tsx": 10, "python": 12},

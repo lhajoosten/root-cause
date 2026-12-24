@@ -1,0 +1,48 @@
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "root-cause"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = ["pydantic>=2.12,<3"]
+
+[project.scripts]
+root-cause = "root_cause.bootstrap.cli:main"
+
+[dependency-groups]
+dev = [
+    "go-task-bin==3.55.0",
+    "hypothesis>=6",
+    "import-linter>=2",
+    "jsonschema>=4",
+    "pytest>=9",
+    "pytest-xdist>=3.8",
+    "ruff>=0.15",
+    "ty>=0.0.20",
+]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "ASYNC", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+
+[tool.importlinter]
+root_package = "root_cause"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Dependencies point inward"
+type = "layers"
+layers = ["root_cause.bootstrap", "root_cause.adapters", "root_cause.application", "root_cause.domain"]
+
+[[tool.importlinter.contracts]]
+name = "Provider SDKs stay in adapters and bootstrap"
+type = "forbidden"
+source_modules = ["root_cause.domain", "root_cause.application"]
+forbidden_modules = ["azure", "httpx", "aiohttp", "openai"]

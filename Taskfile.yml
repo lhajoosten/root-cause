@@ -1,0 +1,13 @@
+version: '3'
+tasks:
+  check:
+    desc: Verify the locked Python package and its offline contracts
+    cmds:
+      - uv sync --locked --all-groups
+      - uv run --frozen ruff format --check .
+      - uv run --frozen ruff check .
+      - uv run --frozen ty check
+      - uv run --frozen lint-imports
+      - uv run --frozen pytest -n 2 -q
+      - uv run --frozen python -m root_cause.bootstrap.schemas --check
+      - uv build --no-sources
