@@ -35,3 +35,12 @@ Use `chore(ci)` for maintenance of these tools. Batch routine pin updates in a s
 ## Pull request titles
 
 Use `type(scope): subject` with a lowercase component. For example, `fix(parser): handle empty input` signals a patch and `feat(api)!: remove legacy routes` signals a breaking change. Rolling Release checks the live title on each edit.
+
+## Private lab investigation
+
+The separate `investigate-once` command consumes one trusted Blob object, checks two Managed
+Prometheus metrics and optionally asks a Foundry deployment to assess their co-occurrence.
+It uses a dedicated managed identity and private IPv4 endpoints. See the [pilot checklist](docs/private-pilot.md),
+[metric definitions](docs/telemetry.md), [assessment policy](docs/adr/002-assessment.md),
+[runtime choice](docs/adr/003-runtime.md) and [identity decision](docs/adr/004-identity.md).
+The offline examples above remain the default exercise.

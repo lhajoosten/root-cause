@@ -13,6 +13,7 @@ from root_cause.domain.model import (
     Finding,
     Incident,
     Record,
+    Signal,
     Window,
     assemble,
     correlate,
@@ -28,7 +29,15 @@ class Failure(Record):
     reason: Reason
 
 
+class SourceIssue(Record):
+    signal: Signal
+    reason: Reason
+
+
 class Telemetry(Protocol):
+    @property
+    def failures(self) -> tuple[SourceIssue, ...]: ...
+
     async def collect(self, incident: Incident) -> Window: ...
 
 
@@ -43,6 +52,7 @@ class Report(Record):
     digest: str
     finding: Finding
     issue: Reason | None
+    source_issues: tuple[SourceIssue, ...] = ()
 
     @model_validator(mode="after")
     def verify(self) -> Self:
@@ -62,6 +72,10 @@ class Report(Record):
             )
         if assemble(value.incident, window, value.analysis, draft) != value:
             raise ValueError("inconsistent evidence")
+        if (value.analysis in {"unavailable", "rejected"}) != (self.issue is not None):
+            raise ValueError("inconsistent model status")
+        if any(failure.signal not in value.missing for failure in self.source_issues):
+            raise ValueError("invalid source issue")
         if self.digest != digest(value):
             raise ValueError("unexpected finding digest")
         return self
@@ -123,6 +137,7 @@ async def investigate(
         digest=digest(finding),
         finding=finding,
         issue=issue,
+        source_issues=data.failures,
     )
     if await store.create(report):
         return report, False

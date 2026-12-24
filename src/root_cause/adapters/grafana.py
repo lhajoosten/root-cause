@@ -39,7 +39,10 @@ class Alert(External):
         pattern = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})"
         if not isinstance(value, str) or re.fullmatch(pattern, value) is None:
             raise ValueError("Expected RFC 3339 with at most microsecond precision")
-        return datetime.fromisoformat(value)
+        try:
+            return datetime.fromisoformat(value).astimezone(UTC)
+        except OverflowError as exc:
+            raise ValueError("timestamp outside UTC range") from exc
 
 
 class Webhook(External):

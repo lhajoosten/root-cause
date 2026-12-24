@@ -5,11 +5,12 @@ import json
 import random
 import re
 from dataclasses import dataclass, field
+from time import monotonic
 
 import aiohttp
 from pydantic import BaseModel, ConfigDict
 
-from root_cause.application.investigate import Reason
+from root_cause.application.investigate import Reason, SourceIssue
 from root_cause.domain.model import Incident, Series, Signal, Window
 
 from .http import PolicyError, ServiceError, Token, body, check
@@ -106,6 +107,12 @@ class Prometheus:
     issues: dict[Signal, Reason] = field(default_factory=dict, init=False)
     retries: int = field(default=0, init=False)
 
+    duration_ms: dict[Signal, int] = field(default_factory=dict, init=False)
+
+    @property
+    def failures(self) -> tuple[SourceIssue, ...]:
+        return tuple(SourceIssue(signal=k, reason=v) for k, v in sorted(self.issues.items()))
+
     async def request(self, query: Query, freshness: bool) -> bytes:
         try:
             async with asyncio.timeout(5):
@@ -134,6 +141,7 @@ class Prometheus:
         return await self.request(query, freshness)
 
     async def series(self, query: Query) -> Series:
+        started = monotonic()
         try:
             raw = await self.read(query, False)
             freshness = await self.read(query, True)
@@ -144,9 +152,13 @@ class Prometheus:
                 return Series(state="truncated", counts=None)
         except ValueError:
             self.issues[query.signal] = "invalid_response"
+        finally:
+            self.duration_ms[query.signal] = round((monotonic() - started) * 1000)
         return Series(state="unavailable", counts=None)
 
     async def collect(self, incident: Incident) -> Window:
+        self.issues.clear()
+        self.retries = 0
         end = incident.start.replace(second=0, microsecond=0)
         epoch = int(end.timestamp())
         try:

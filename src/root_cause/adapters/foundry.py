@@ -3,6 +3,7 @@
 import asyncio
 import json
 from dataclasses import dataclass, field
+from time import monotonic
 
 import aiohttp
 from pydantic import BaseModel, ConfigDict, NonNegativeInt
@@ -98,6 +99,8 @@ class Foundry:
     deployment: str
     usage: tuple[int, int] | None = field(default=None, init=False)
 
+    duration_ms: int | None = field(default=None, init=False)
+
     async def request(self, facts: Correlation) -> Response:
         bearer = await self.token(SCOPE)
         async with self.session.post(
@@ -110,6 +113,7 @@ class Foundry:
             return Response.model_validate(parse_object(await body(response)))
 
     async def assess(self, facts: Correlation) -> Draft | Failure:
+        started = monotonic()
         self.usage = None
         try:
             async with asyncio.timeout(20):
@@ -125,3 +129,5 @@ class Foundry:
             return Failure(reason="transport")
         except ValueError:
             return Failure(reason="invalid_response")
+        finally:
+            self.duration_ms = round((monotonic() - started) * 1000)

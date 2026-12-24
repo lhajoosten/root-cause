@@ -286,6 +286,28 @@
       ],
       "title": "Series",
       "type": "object"
+    },
+    "SourceIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "signal": {
+          "enum": [
+            "api_5xx",
+            "upstream_429"
+          ],
+          "title": "Signal",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/Reason"
+        }
+      },
+      "required": [
+        "signal",
+        "reason"
+      ],
+      "title": "SourceIssue",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -321,6 +343,14 @@
           "type": "null"
         }
       ]
+    },
+    "source_issues": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceIssue"
+      },
+      "title": "Source Issues",
+      "type": "array"
     }
   },
   "required": [
